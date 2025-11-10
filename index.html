@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agencia de Viajes</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #eef2f3;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0073aa, #0099cc);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+
+    h2 {
+      text-align: center;
+      color: #0073aa;
+      margin-top: 40px;
+      font-size: 1.8em;
+    }
+
+    .destinos {
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      max-width: 900px;
+      margin: 40px auto;
+    }
+
+    .destino {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .destino:hover {
+      transform: scale(1.01);
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      border-bottom: 3px solid #0073aa;
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .carousel img.active {
+      opacity: 1;
+    }
+
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.7);
+      color: #0073aa;
+      border: 1px solid white;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel button:hover {
+      background: #0073aa;
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .destino h3 {
+      text-align: center;
+      padding: 15px;
+      margin: 0;
+      font-size: 1.5em;
+      color: #0073aa;
+      background: #f9f9f9;
+    }
+
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 500px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      margin: 60px auto;
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button, .btn-consultar {
+      margin-top: 15px;
+      padding: 12px;
+      border: none;
+      background: #0073aa;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover, .btn-consultar:hover {
+      background: #005f8d;
+    }
+
+        .infoDestino {
+      padding: 20px;
+      text-align: justify;
+      color: #333;
+      background: #fafafa;
+      border-top: 1px solid #ddd;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Agencia de Viajes</h1>
+  <p>Descubre los destinos más impresionantes del mundo</p>
+</header>
+
+<h2>Destinos Disponibles</h2>
+
+<div class="destinos">
+  <div class="destino">
+    <div class="carousel">
+      <img src="https://cdn.pixabay.com/photo/2017/08/09/09/43/eiffel-tower-2613935_1280.jpg" class="active" alt="Torre Eiffel"/>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.tNY_bl2Qu-HdPwR9rhMB7wHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Museo del Louvre"/>
+      <img src="https://imagenes.20minutos.es/files/image_1920_1080/uploads/imagenes/2024/12/06/fotografia-catedral-de-notre-dame.jpeg" alt="Catedral de Notre Dame"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3> Francia</h3>
+    <div class="infoDestino">
+      Conocida como la Ciudad de la Luz, es famosa por la Torre Eiffel, el Museo del Louvre y su elegancia artística, cultural y gastronómica.
+    </div>
+  </div>
+
+  <div class="destino">
+    <div class="carousel">
+      <img src="https://th.bing.com/th/id/R.e84346a0c6073686c1a1fda169ef971f?rik=XIIrmxDpIrOAWQ&pid=ImgRaw&r=0" class="active" alt="Nueva York 1"/>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.S0CIZadgsmHvg2qiar-WmQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Nueva York 2"/>
+      <img src="https://th.bing.com/th/id/R.61afdd0b7093bb438c321b9544e14963?rik=QlNcjXhEPwf%2fgg&riu=http%3a%2f%2fnocheckedbags.com%2fwp-content%2fuploads%2f2015%2f06%2f15194058488_8a5167fc6f_k.jpg&ehk=wRgO7NSv5Nj0VNyKGlOOlaDp%2bgJIneIhCIzeskgmvjo%3d&risl=&pid=ImgRaw&r=0" alt="Nueva York 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Nueva York</h3>
+    <div class="infoDestino">
+      Una metrópolis vibrante y cosmopolita, destacada por la Estatua de la Libertad, Times Square y Central Park. Es el centro financiero y cultural del mundo.
+    </div>
+  </div>
+
+  
+
+  <div class="destino">
+    <div class="carousel">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.-zEaH67LbWFVALrtODYD5AHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" class="active" alt="Machu Picchu 1"/>
+      <img src="https://andinoperu.b-cdn.net/wp-content/uploads/2024/03/andino-peru-tours-lago-titicaca-full-day-1.webp" alt="Machu Picchu 2"/>
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.igsWBWqrXcBBB9CYoKxLzQHaDo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Machu Picchu 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Machu Picchu</h3>
+     <div class="infoDestino">
+      Antigua ciudad inca situada en los Andes, reconocida por su impresionante arquitectura de piedra y su valor histórico. Es una de las Siete Maravillas del Mundo Moderno.
+    </div>
+  </div>
+
+
+  <div class="destino">
+    <div class="carousel">
+      <img src="https://th.bing.com/th/id/R.c8e55c7930e62f72413bd2b6dcd0545d?rik=U7bPfNWCYwJuQA&pid=ImgRaw&r=0" class="active" alt="Cancún1"/>
+      <img src="https://eb3k7ewioxo.exactdn.com/wp-content/uploads/2021/06/Isla-Mujeres-1.jpeg" alt="Cancún 2"/>
+      <img src="https://th.bing.com/th/id/R.e42cbb2ceec14c1a89e803aa8dcb5562?rik=mwvyxLT9VUnGrg&pid=ImgRaw&r=0" alt="Cancún 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Cancún</h3>
+    <div class="infoDestino">
+      Destino turístico famoso por sus playas de arena blanca, el mar turquesa del Caribe y su vida nocturna. También es puerta de entrada a la Riviera Maya.
+    </div>
+  </div>
+
+    <div class="destino">
+    <div class="carousel">
+      <img src="https://th.bing.com/th/id/R.de90b1858f74978c8920a8a69772d207?rik=1EqOgfn1vA7LxA&pid=ImgRaw&r=0" class="active" alt="Tokio 1"/>
+      <img src="https://tse1.mm.bing.net/th/id/OIP._nRQ9CLWg5_XdtBeCHxsuQHaLH?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tokio 2"/>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.oCoBYjWCadzB0UFc8UBV5QHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tokio 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Tokio</h3>
+    <div class="infoDestino">
+      Ciudad moderna y tecnológica que combina tradición y vanguardia. Destaca por sus templos, su gastronomía y su cultura pop única.
+    </div>
+  </div>
+
+      <div class="destino">
+    <div class="carousel">
+      <img src="https://jooinn.com/images/burj-khalifa-skyscraper-in-dubai.jpg" class="active" alt="Dubái 1"/>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.VOe2ZqMZpYj1gXtBGjPSxwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dubái 2"/>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.-Rs4feN6Mwa1rCPPhTyGzwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dubái 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Dubái</h3>
+        <div class="infoDestino">
+      Conocida por sus rascacielos futuristas, como el Burj Khalifa, sus centros comerciales de lujo y su rápido desarrollo en pleno desierto.
+    </div>
+  </div>
+
+        <div class="destino">
+    <div class="carousel">
+      <img src="https://th.bing.com/th/id/R.d61c1b090071456443d8c38c79531bd8?rik=WZ%2b6KRI92vLUVg&riu=http%3a%2f%2fwww.roundalia.com%2fwp-content%2fuploads%2f2015%2f03%2fEl-Coliseo-Romano.jpeg&ehk=IWZ48mlvMY%2ff%2b0elNzfZ9XH%2flidD1hsOE1dbYWYyG3U%3d&risl=&pid=ImgRaw&r=0" class="active" alt="Roma 1"/>
+      <img src="https://tse3.mm.bing.net/th/id/OIP.ZIulcU0nfsmjAOz4J-yLSAHaD_?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Roma 2"/>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.bRpSwy7ov8ktlyGluz6sYQHaEm?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Roma 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Roma</h3>
+     <div class="infoDestino">
+      La Ciudad Eterna, llena de historia, arte y arquitectura. Alberga el Coliseo, el Vaticano y numerosas obras del Renacimiento.
+    </div>
+  </div>
+          <div class="destino">
+    <div class="carousel">
+      <img src="https://res.cloudinary.com/dmcvdsh4c/image/upload/v1713890745/iceebook/arquitectura/cristo-redentor-icono-rio-de-janeiro_kr04ad.webp" class="active" alt="Río de Janeiro 1"/>
+      <img src="https://static.vecteezy.com/system/resources/previews/032/481/670/large_2x/sunset-at-copacabana-beach-rio-de-janeiro-brazil-ipanema-beach-in-rio-de-janeiro-on-a-gorgeous-sunset-ai-generated-free-photo.jpg" alt="Río de Janeiro 2"/>
+      <img src="https://th.bing.com/th/id/R.3c42f637457c55c26293f8e3084c357f?rik=o07TpK%2f2uDHEQQ&pid=ImgRaw&r=0" alt="Río de Janeiro 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Río de Janeiro</h3>
+     <div class="infoDestino">
+      Famosa por el Cristo Redentor, el Carnaval y sus playas como Copacabana. Es una ciudad alegre y llena de ritmo.
+    </div>
+  </div>
+
+        <div class="destino">
+    <div class="carousel">
+      <img src="https://miviaje.com/wp-content/uploads/2018/01/catedral-san-basilio.jpg?auto=webp&quality=45&width=750&crop=16:9" class="active" alt="rusia 1"/>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.xFL1l1mfqpLAn5cueshkdQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="rusia 2"/>
+      <img src="https://th.bing.com/th/id/R.6c9541123cde4e9fc5be563dcf596aec?rik=5xowD4IFuHL1sA&pid=ImgRaw&r=0" alt="rusia 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Rusia</h3>
+    <div class="infoDestino">
+      El país más grande del mundo, con gran diversidad cultural y geográfica. Destacan Moscú y San Petersburgo por su arte, historia y arquitectura imperial.
+    </div>
+  </div>
+
+          <div class="destino">
+    <div class="carousel">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.jfCf8HMVSrfCnJW89qcEigHaDv?rs=1&pid=ImgDetMain&o=7&rm=3" class="active" alt="Roma 1"/>
+      <img src="https://thumbs.dreamstime.com/z/big-ben-y-casa-del-parlamento-en-la-noche-londres-103092030.jpg" alt="Roma 2"/>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.LN0NqGcE6eG7igLoKMu-7gHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Roma 3"/>
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+    </div>
+    <h3>Gran Bretaña</h3>
+    <div class="infoDestino">
+      Isla formada por Inglaterra, Escocia y Gales. Es conocida por su historia, castillos, tradiciones y monumentos como el Big Ben y el Palacio de Buckingham.
+    </div>
+  </div>
+
+</div>
+
+<form id="formViaje" action="ayuda.php" method="post">
+  <label>Nombre:</label>
+  <input type="text" name="nombre" required />
+
+  <label>Lugar:</label>
+  <select id="lugarSelect" name="lugar" required>
+    <option value="">Selecciona un destino</option>
+    <option value="París">París, Francia(4000)</option>
+    <option value="Nueva York">Nueva York, EE. UU.(5000)</option>
+    <option value="Machu Picchu">Machu Picchu, Perú(2000)</option>
+    <option value="Cancún">Cancún, México(9000)</option>
+    <option value="Tokio">Tokio, Japón(8000)</option>
+    <option value="Dubái">Dubái, Emiratos Árabes(2200)</option>
+    <option value="Roma">Roma, Italia(4600)</option>
+    <option value="Río de Janeiro">Río de Janeiro, Brasil(3000)</option>
+    <option value="Rusia">Moscù, Rusia(4890)</option>
+    <option value="Gran Bretaña">Gran Bretaña, Londres(7000)</option>
+  </select>
+
+  <label>Número de adultos:</label>
+  <input type="number" id="adultos" name="adultos" min="1" value="1" required />
+
+  <div id="seccionNinos" style="display:none;">
+    <label>¿Llevas niños?</label>
+    <select id="llevaNinos" name="llevaNinos">
+      <option value="no">No</option>
+      <option value="si">Sí</option>
+    </select>
+
+    <div id="campoNinos" style="display:none;">
+      <label>¿Cuántos niños?</label>
+      <input type="number" id="ninos" name="ninos" min="1" />
+    </div>
+  </div>
+
+  <label>Hotel:</label>
+  <select id="hotelSelect" name="hotel" required>
+    <option value="">Selecciona un hotel</option>
+  </select>
+
+  <label>Número de noches:</label>
+  <input type="number" id="numDias" name="numDias" min="1" value="1" required />
+
+  <label>Tipo de viaje:</label>
+  <select id="tipoSelect" name="tipo" required>
+    <option value="">Selecciona el tipo</option>
+    <option value="sencillo">Sencillo($210)</option>
+    <option value="redondo">Redondo ($320 con un 12% descuento)</option>
+  </select>
+
+  <button type="submit">Registrar Viaje</button>
+</form>
+
+<button class="btn-consultar" onclick="window.location.href='Consultar.php'">Consultar Reservas</button>
+
+<script>
+
+  const adultosInput = document.getElementById('adultos');
+  const seccionNinos = document.getElementById('seccionNinos');
+  const llevaNinosSelect = document.getElementById('llevaNinos');
+  const campoNinos = document.getElementById('campoNinos');
+
+  adultosInput.addEventListener('input', () => {
+    const adultos = parseInt(adultosInput.value) || 0;
+    seccionNinos.style.display = adultos > 1 ? 'block' : 'none';
+    if (adultos <= 1) campoNinos.style.display = 'none';
+  });
+
+  llevaNinosSelect.addEventListener('change', () => {
+    campoNinos.style.display = llevaNinosSelect.value === 'si' ? 'block' : 'none';
+  });
+
+  const hotelSelect = document.getElementById('hotelSelect');
+  const lugarSelect = document.getElementById('lugarSelect');
+  
+
+  const hotelesPorPais = {
+    "París": [
+      { nombre: "Hotel du Vieux Marais", precio: 1500 },
+      { nombre: "Le Negresco", precio: 2000 },
+      { nombre: "Four Seasons Hotel George V Paris", precio: 2500 }
+    ],
+    "Nueva York": [
+      { nombre: "The Plaza Hotel", precio: 1800 },
+      { nombre: "The Ritz-Carlton", precio: 2200 },
+      { nombre: "Waldorf Astoria", precio: 3000 }
+    ],
+    "Machu Picchu": [
+      { nombre: "Belmond Sanctuary Lodge", precio: 1200 },
+      { nombre: "Inkaterra Machu Picchu Pueblo Hotel", precio: 1700 },
+      { nombre: "Sumaq Machu Picchu Hotel", precio: 2100 }
+    ],
+    "Cancún": [
+      { nombre: "Moon Palace Cancún", precio: 1300 },
+      { nombre: "The Ritz-Carlton Cancún", precio: 1800 },
+      { nombre: "Hyatt Ziva Cancún", precio: 2200 }
+    ],
+    "Tokio": [
+      { nombre: "The Peninsula Tokyo", precio: 2000 },
+      { nombre: "Park Hyatt Tokyo", precio: 2500 },
+      { nombre: "Mandarin Oriental Tokyo", precio: 3000 }
+    ],
+    "Dubái": [
+      { nombre: "Burj Al Arab Jumeirah", precio: 3000 },
+      { nombre: "Atlantis The Palm", precio: 4000 },
+      { nombre: "Armani Hotel Dubai", precio: 5000 }
+    ],
+    "Roma": [
+      { nombre: "Hotel de Russie", precio: 1800 },
+      { nombre: "Hassler Roma", precio: 2300 },
+      { nombre: "The St. Regis Rome", precio: 2800 }
+    ],
+    "Río de Janeiro": [
+      { nombre: "Copacabana Palace", precio: 1400 },
+      { nombre: "Hotel Fasano Rio de Janeiro", precio: 1900 },
+      { nombre: "Emiliano Rio", precio: 2400 }
+    ],
+        "Rusia": [
+      { nombre: "The Ritz-Carlton Moscow", precio: 1400 },
+      { nombre: "Four Seasons Hotel Moscow", precio: 1900 },
+      { nombre: "Belmond Grand Hotel Europe", precio: 2400 }
+    ],
+        "Gran Bretaña": [
+      { nombre: "The Savoy", precio: 1400 },
+      { nombre: "The Ritz London", precio: 1900 },
+      { nombre: "Claridge’s", precio: 2400 }
+    ]
+  };
+
+  lugarSelect.addEventListener('change', () => {
+    const pais = lugarSelect.value;
+    hotelSelect.innerHTML = '<option value="">Selecciona un hotel</option>';
+    if (hotelesPorPais[pais]) {
+      hotelesPorPais[pais].forEach(h => {
+        const option = document.createElement('option');
+        option.value = `${h.nombre}|${h.precio}`;
+        option.textContent = `${h.nombre} - $${h.precio}`;
+        hotelSelect.appendChild(option);
+      });
+    }
+  });
+
+  document.querySelectorAll('.carousel').forEach(carousel => {
+    const imgs = carousel.querySelectorAll('img');
+    const prev = carousel.querySelector('.prev');
+    const next = carousel.querySelector('.next');
+    let index = 0;
+
+    function showImage(i) {
+      imgs.forEach(img => img.classList.remove('active'));
+      imgs[i].classList.add('active');
+    }
+
+    prev.addEventListener('click', () => {
+      index = (index - 1 + imgs.length) % imgs.length;
+      showImage(index);
+    });
+
+    next.addEventListener('click', () => {
+      index = (index + 1) % imgs.length;
+      showImage(index);
+    });
+
+    setInterval(() => {
+      index = (index + 1) % imgs.length;
+      showImage(index);
+    }, 4000);
+
+    showImage(index);
+  });
+</script>
+
+</body>
+</html>
